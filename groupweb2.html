@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  html, body {
+    height: 60%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+  }
+
+  header, footer {
+    background: #880E4F;
+    color: white;
+    text-align: center;
+    padding: 15px;
+  }
+
+  ul.topnav {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #D81B60;
+    display: flex;
+  }
+
+  ul.topnav li a, .dropbtn {
+    display: inline-block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  ul.topnav li a:hover, .dropdown:hover .dropbtn {
+    background-color: #AD1457;
+  }
+
+  .dropdown {
+    position: relative;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #C2185B;
+    min-width: 160px;
+    z-index: 10;
+  }
+
+  .dropdown-content a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+  }
+
+  .dropdown-content a:hover {
+    background-color: #880E4F;
+  }
+
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+
+  .container {
+    flex: 1;
+    display: flex;
+  }
+
+  nav.sidebar {
+    width: 190px;
+    background: #FCE4EC;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  }
+
+  nav.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    background-color: #D81B60;
+  }
+
+  nav.sidebar li {
+    float: none;
+    margin-bottom: 12px;
+  }
+
+  nav.sidebar a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    display: block;
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  nav.sidebar a:hover {
+    background-color: #F8BBD0;
+  }
+
+  main.content {
+    flex: 1;
+    padding: 25px;
+    background: #FFF5F8;
+    color: #4A0E2E;
+    overflow-y: auto;
+  }
+
+  /* Member List Styling */
+  .member-list {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  .member-list li {
+    background: #FCE4EC;
+    margin-bottom: 10px;
+    padding: 12px 15px;
+    border-left: 5px solid #D81B60;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 450px;
+  }
+
+  .fb-link {
+    background-color: #D81B60;
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .fb-link:hover {
+    background-color: #880E4F;
+  }
+
+  /* Content Specific Styling */
+  .sub-list {
+    margin-left: 20px;
+    list-style-type: circle;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>SDIHS</h2>
+  <h4>Santo Domingo Integrated Highschool</h4>
+  <p>Brgy. Sto. Domingo, City of Santa Rosa, Laguna</p>
+</header>
+
+<ul class="topnav">
+  <li><a onclick="loadContent('home')">Home</a></li>
+  <li><a onclick="loadContent('guide')">Guide</a></li>
+  <li><a onclick="loadContent('content')">Content</a></li>
+  <li><a onclick="loadContent('information')">Information</a></li>
+  <li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn">Activities</a>
+    <div class="dropdown-content">
+      <a href="#" onclick="loadContent('act1')">Activity 1</a>
+      <a href="#" onclick="loadContent('act2')">Activity 2</a>
+    </div>
+  </li>
+  <li><a onclick="loadContent('assessments')">Assessments</a></li>
+  <li><a onclick="loadContent('enrichment')">Enrichment Activities</a></li>
+  <li><a onclick="loadContent('about')">About</a></li>
+</ul>
+
+<div class="container">
+
+  <nav class="sidebar">
+    <ul>
+      <li><a onclick="loadContent('mission')">Performance Standard</a></li>
+      <li><a onclick="loadContent('info1')">Content Standard</a></li>
+      <li><a onclick="loadContent('info2')">Learning Competencies</a></li>
+      <li><a onclick="loadContent('info3')">References</a></li>
+    </ul>
+  </nav>
+
+  <main class="content" id="main-content">
+    <h2>Welcome Grade 9 Learners TLE</h2>
+    <p>batang Santo likas na mabait matalino at aktibo</p>
+  </main>
+
+</div>
+
+<footer>
+  <p>&copy; batang Santo likas na mabait, matalino, at aktibo /10 pulag</p>
+</footer>
+
+<script>
+  function loadContent(section) {
+    const contentArea = document.getElementById('main-content');
+
+    if (section === 'home') {
+      contentArea.innerHTML = `
+        <h2>Welcome Grade 9 Learners TLE</h2>
+        <p>batang Santo likas na mabait matalino at aktibo</p>`;
+
+    } else if (section === 'guide') {
+      contentArea.innerHTML = `
+        <h2>Guide</h2>
+        <p>Welcome to the Guide section.</p>
+        <p>This website is designed to help Grade 9 learners understand the basic concepts of computer systems, computer hardware, software, and computer assembly.</p>
+        <h3>How to Use This Website</h3>
+        <ul>
+          <li>Click Home to return to the welcome page.</li>
+          <li>Click Content to view the course content outline.</li>
+          <li>Click Information to learn more about the lesson.</li>
+          <li>Hover over Activities to access Activity 1 and Activity 2.</li>
+          <li>Click Assessments to answer the evaluation questions.</li>
+          <li>Click Enrichment Activities to explore additional learning tasks.</li>
+          <li>Click About to see the group members.</li>
+        </ul>`;
+
+    } else if (section === 'content') {
+      contentArea.innerHTML = `
+        <h2>Course Content Outline</h2>
+        <ul>
+          <li>Storage Devices</li>
+          <li>Random Access Memory (RAM)</li>
+          <li>Central Processing Unit (CPU)</li>
+          <li>Fan</li>
+          <li>Heatsink</li>
+          <li>Cables</li>
+          <li><strong>Software</strong>
+            <ul class="sub-list">
+              <li><strong>System Software</strong>
+                <ul class="sub-list">
+                  <li>Operating System</li>
+                  <li>Device Drivers</li>
+                  <li>Firmware</li>
+                  <li>Utility Software</li>
+                </ul>
+              </li>
+              <li><strong>Application Software</strong>
+                <ul class="sub-list">
+                  <li>Productivity Software</li>
+                  <li>Database Software</li>
+                  <li>Multimedia Software</li>
+                  <li>Web Browsers</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li><strong>Computer Assembly</strong></li>
+        </ul>`;
+
+    } else if (section === 'information') {
+      contentArea.innerHTML = `
+        <h2>Information</h2>
+
+        <h3>Introduction to Computer Systems</h3>
+        <p>A computer system is an electronic device that accepts, processes, stores, and produces information. It consists of different hardware and software components that work together to perform various tasks.</p>
+
+        <h3>Computer Hardware</h3>
+        <p>Hardware refers to the physical parts of a computer that can be seen and touched.</p>
+        <ul>
+          <li><strong>Storage Devices:</strong> Used to store digital information and files.</li>
+          <li><strong>RAM:</strong> Temporarily stores data that the computer is currently using.</li>
+          <li><strong>CPU:</strong> Processes instructions and performs calculations.</li>
+          <li><strong>Fan:</strong> Helps maintain proper airflow inside the computer.</li>
+          <li><strong>Heatsink:</strong> Helps remove heat from computer components.</li>
+          <li><strong>Cables:</strong> Connect different computer components and provide power or data transfer.</li>
+        </ul>
+
+        <h3>Computer Software</h3>
+        <p>Software refers to programs and instructions that tell a computer what to do.</p>
+
+        <ul>
+          <li><strong>System Software:</strong> Manages computer hardware and provides a platform for applications.</li>
+          <li><strong>Application Software:</strong> Programs designed to help users perform specific tasks.</li>
+        </ul>
+
+        <h3>Computer Assembly</h3>
+        <p>Computer assembly is the process of putting together the different hardware components to create a functioning computer system. Proper procedures and safety precautions must always be observed.</p>`;
+
+    } else if (section === 'act1') {
+      contentArea.innerHTML = `
+        <h2>Activity 1</h2>
+        <h3>Identify the Computer Components</h3>
+        <p>Direction: Read each description and identify the correct computer component being described.</p>
+
+        <ol>
+          <li>It is known as the brain of the computer because it processes instructions.</li>
+          <li>It temporarily stores data that the computer is currently using.</li>
+          <li>It is used to save files, documents, and other digital information.</li>
+          <li>It helps prevent computer components from overheating.</li>
+          <li>It connects different computer components and allows power or data to pass through.</li>
+        </ol>
+
+        <h3>Guide Questions</h3>
+        <ol>
+          <li>Why is it important to know the different parts of a computer?</li>
+          <li>What is the importance of proper maintenance of computer components?</li>
+          <li>How do these components work together to make a computer function?</li>
+        </ol>
+
+        <p><strong>Instruction:</strong> Write your answers in your notebook.</p>`;
+
+    } else if (section === 'act2') {
+      contentArea.innerHTML = `
+        <h2>Activity 2</h2>
+        <h3>Computer Assembly and Safety Precautions</h3>
+        <p>Direction: Answer the following questions based on your understanding of computer assembly.</p>
+
+        <ol>
+          <li>Why should a computer be turned off and disconnected from its power source before assembly?</li>
+          <li>Why is it important to handle computer components carefully?</li>
+          <li>What is the purpose of wearing an anti-static wrist strap?</li>
+          <li>Why should you check the compatibility of computer components before assembling them?</li>
+          <li>What could happen if computer components are installed incorrectly?</li>
+        </ol>
+
+        <h3>Practical Task</h3>
+        <p>Arrange the following general computer assembly procedures in the correct order:</p>
+
+        <ul>
+          <li>Prepare the necessary tools and components.</li>
+          <li>Install the motherboard and other compatible components.</li>
+          <li>Connect the necessary cables.</li>
+          <li>Check all connections and component installations.</li>
+          <li>Perform the appropriate initial system check.</li>
+        </ul>
+
+        <p><strong>Instruction:</strong> Write your answers in your notebook. Follow proper safety precautions during any supervised practical activity.</p>`;
+
+    } else if (section === 'assessments') {
+      contentArea.innerHTML = `
+        <h2>Assessments</h2>
+        <h3>Knowledge and Understanding Assessment</h3>
+        <p>Direction: Read each question carefully. Choose the correct answer and write the letter of your answer in your notebook.</p>
+
+        <ol>
+          <li>Which computer component is responsible for processing instructions?
+            <ul>
+              <li>A. RAM</li>
+              <li>B. CPU</li>
+              <li>C. Fan</li>
+              <li>D. Cable</li>
+            </ul>
+          </li>
+
+          <li>Which of the following temporarily stores data?
+            <ul>
+              <li>A. RAM</li>
+              <li>B. Heatsink</li>
+              <li>C. Monitor</li>
+              <li>D. Keyboard</li>
+            </ul>
+          </li>
+
+          <li>What is the main function of an operating system?
+            <ul>
+              <li>A. To cool the computer</li>
+              <li>B. To manage computer resources</li>
+              <li>C. To store electricity</li>
+              <li>D. To connect cables</li>
+            </ul>
+          </li>
+
+          <li>Which of the following is an example of application software?
+            <ul>
+              <li>A. Device Driver</li>
+              <li>B. Firmware</li>
+              <li>C. Web Browser</li>
+              <li>D. Operating System</li>
+            </ul>
+          </li>
+
+          <li>Why should safety precautions be followed during computer assembly?
+            <ul>
+              <li>A. To make the computer heavier</li>
+              <li>B. To prevent damage and accidents</li>
+              <li>C. To increase the number of cables</li>
+              <li>D. To change the computer's appearance</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3>Essay Questions</h3>
+        <ol>
+          <li>Explain the importance of computer hardware and software in making a computer function.</li>
+          <li>Why is it important to observe safety precautions when assembling a computer?</li>
+        </ol>
+
+        <p><strong>Instruction:</strong> Answer all questions honestly and independently.</p>`;
+
+    } else if (section === 'enrichment') {
+      contentArea.innerHTML = `
+        <h2>Enrichment Activities</h2>
+        <p>These activities are designed to strengthen your understanding of computer hardware, software, and computer assembly.</p>
+
+        <h3>Activity 1: Computer Component Identification</h3>
+        <p>Find or draw at least five different computer components. Label each component and write its main function.</p>
+
+        <h3>Activity 2: Hardware vs. Software</h3>
+        <p>Make a list of five examples of computer hardware and five examples of computer software. Explain the difference between the two.</p>
+
+        <h3>Activity 3: Computer Safety Poster</h3>
+        <p>Create a poster showing at least five important safety precautions that should be observed during computer assembly.</p>
+
+        <h3>Activity 4: Reflection</h3>
+        <p>Answer the following questions:</p>
+        <ol>
+          <li>What new knowledge did you gain from this lesson?</li>
+          <li>Which computer component do you think is most important? Why?</li>
+          <li>How can you apply what you learned in your everyday life?</li>
+        </ol>
+
+        <p><strong>Reminder:</strong> Be creative, resourceful, and responsible in completing your activities.</p>`;
+
+    } else if (section === 'mission') {
+      contentArea.innerHTML = `
+        <h2>Performance Standard</h2>
+        <p><em>The learners...</em></p>
+        <p>perform the procedures in assembling computer with safety precautions.</p>`;
+
+    } else if (section === 'info1') {
+      contentArea.innerHTML = `
+        <h2>Content Standard</h2>
+        <p><em>The learners...</em></p>
+        <ul>
+          <li>demonstrate an understanding of the types and functions of computer software.</li>
+          <li>demonstrate an understanding of the procedures in setting up computer system.</li>
+        </ul>`;
+
+    } else if (section === 'info2') {
+      contentArea.innerHTML = `
+        <h2>Learning Competencies</h2>
+        <p><em>The learners...</em></p>
+        <ol start="4">
+          <li>discuss system software, its types, and functions.</li>
+          <li>discuss application software, its types, and functions.</li>
+          <li>perform computer assembly with safety precautions.</li>
+        </ol>`;
+
+    } else if (section === 'info3') {
+      contentArea.innerHTML = `
+        <h2>References</h2>
+        <p><strong>MATATAG Curriculum:</strong> EPP/TLE (Grades 4-10)</p>
+        <p><strong>Date:</strong> August 2023</p>`;
+
+    } else if (section === 'about') {
+      contentArea.innerHTML = `
+        <h2>Group Members</h2>
+        <p>Click the button next to each member to visit their Facebook profile:</p>
+
+        <ul class="member-list">
+          <li>
+            <span><strong>1. Jillian De Guzman</strong></span>
+            <a href="https://www.facebook.com/share/1JCzYYCAGM/" target="_blank" class="fb-link">Facebook</a>
+          </li>
+
+          <li>
+            <span><strong>2. Heart Sumaria</strong></span>
+            <a href="https://www.facebook.com/share/1A6WmbHR6c/" target="_blank" class="fb-link">Facebook</a>
+          </li>
+        </ul>`;
+    }
+  }
+</script>
+
+</body>
+</html>
